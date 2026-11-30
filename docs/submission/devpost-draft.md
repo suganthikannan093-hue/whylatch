@@ -1,12 +1,12 @@
 # WhyLatch — Devpost draft (NOT SUBMITTED)
 
-Do not submit this until Suganthi approves the name, the public repo update, the judge install link, the YouTube video, and the Devpost submit itself. Marketplace listing is a separate approval and is not included here.
+Do not submit this until Suganthi approves the judge install link, the YouTube video, and the Devpost submit itself. Marketplace listing is a separate approval and is not included here. The name WhyLatch and the public repo rename are already done.
 
 **Hackathon:** [Codegeist 2026](https://codegeist2026.devpost.com)  
 **Deadline:** 22 Dec 2026, 12:00 pm PT (23 Dec 2026, 1:30 AM IST)  
 **Category:** Apps for Software Teams  
-**Bonus prizes to claim:** Best Agents (Rovo/Assignable). Optionally Best app with Atlassian MCP if `rovo:mcp` is added before submit (recommended; see below). Teamwork Graph and Marketplace bonuses are not claimed unless a stronger TWG API integration or a Marketplace review ticket is approved later.  
-**Repo (current, not yet renamed):** https://github.com/suganthikannan093-hue/decisiontrail  
+**Bonus prizes to claim:** Best Agents (Rovo/Assignable) and Best app with Atlassian MCP (`rovo:mcp` is in the manifest; it still needs a production deploy and a site-admin enablement to verify). Teamwork Graph and Marketplace bonuses are not claimed unless a stronger TWG API integration or a Marketplace review ticket is approved later.  
+**Repo:** https://github.com/suganthikannan093-hue/whylatch  
 **Install link:** _pending — needs Forge login, a production deploy, and Distribution set to Sharing_  
 **Demo video:** _pending — script in video-script.md; do not publish to YouTube until approved_
 
@@ -42,7 +42,7 @@ A single Forge app, TypeScript, UI Kit, and custom entities in Forge storage.
 
 - Jira issue panel, project page, dashboard gadget; Confluence macro, macro config, and global page, all on one installation ID and one store (`app.compatibility`: Jira required, Confluence optional).
 - Jira decisions are mirrored to the `decisiontrail` issue property so JQL `issue.property[decisiontrail].count > 0` keeps working, including from Confluence, as the viewing user.
-- Two `rovo:agent` modules and four `action` modules. Heuristic capture and conflict detection are deterministic TypeScript; Rovo does the language work. There are no Forge LLM calls.
+- Two `rovo:agent` modules, four `action` modules, and a `rovo:mcp` module that exposes those same actions as tools, with `app.rovo` metadata and a public SKILL.md. Heuristic capture and conflict detection are deterministic TypeScript; Rovo does the language work. There are no Forge LLM calls.
 - A Forge trigger on `avi:jira:commented:issue` runs the conflict guard.
 - 54 unit tests cover capture, conflicts, restore, work links, health/ADR export and the manifest schema. `vitest`, `tsc` and `forge lint` are the local gate.
 
@@ -65,7 +65,7 @@ _[Suganthi: one or two honest sentences in your own voice. For example, what sur
 
 ## What's next for WhyLatch
 
-- Expose the four existing actions through a `rovo:mcp` module (and a small `SKILL.md`) so coding agents can look up and capture decisions before they write code. This is a small, high-value addition; see the note below.
+- Verify the `rovo:mcp` tools on a Rovo-enabled site after the production deploy, and add an MCP shot to the demo video.
 - A stronger Teamwork Graph integration than remote work links, if the API surface allows it.
 - Marketplace listing, only if Suganthi approves it.
 - Optional keyword/auto-harvest of explicit "Decision:" comments, without ever saving a decision unless a person confirms.
@@ -78,7 +78,7 @@ You need to be an admin of an Atlassian Cloud site with Jira. Confluence is reco
 2. Optional seed (idempotent; it never prints your token):
 
 ```bash
-git clone https://github.com/suganthikannan093-hue/decisiontrail && cd decisiontrail
+git clone https://github.com/suganthikannan093-hue/whylatch && cd whylatch
 SITE=https://<your-site>.atlassian.net ATL_EMAIL=<you> ATL_TOKEN=<api token> \
   node --experimental-strip-types scripts/seed-judge.ts
 ```
@@ -101,12 +101,8 @@ SITE=https://<your-site>.atlassian.net ATL_EMAIL=<you> ATL_TOKEN=<api token> \
 
 ## Built with
 
-Forge, UI Kit, TypeScript, Jira, Confluence, Rovo, Vitest.
+Forge, UI Kit, TypeScript, Jira, Confluence, Rovo, MCP, Vitest.
 
-## Note on `rovo:mcp` (recommended, not built in this pass)
+## Note on `rovo:mcp`
 
-Codegeist awards a $1,500 Best app with Atlassian MCP bonus to six entries that expose tools with the `rovo:mcp` module. Several already-submitted decision-log apps do this.
-
-The work is small: the four existing actions can be listed as tools on one `rovo:mcp` module (name ≤ 30 characters). A short public `SKILL.md` would help third-party coding agents call them. Judging starts 5 Jan 2027, the same day Atlassian begins requiring `app.rovo` metadata on apps that define `rovo:mcp`, so that metadata should be added at the same time.
-
-**Estimate:** about 1 hour for the manifest, metadata, `SKILL.md` and a schema test; 1–2 hours to deploy and verify on a Rovo site (Rovo Studio custom agent, and optionally an external MCP client if a site admin enables it); 30–45 minutes to add one shot to the demo video. **Total: about 3–4 hours**, blocked on the same Forge login and Rovo-enabled site as the install link. Worth doing for bonus eligibility and parity; not started here because it cannot be verified until that site exists.
+The four existing actions are listed on a `rovo:mcp` module named WhyLatch, with `app.rovo` metadata (`tag: whylatch`) so deployments stay valid after 5 Jan 2027. A public [SKILL.md](../../SKILL.md) tells coding agents when to call the tools. The MCP endpoint will be `https://mcp.atlassian.com/forge/c586bdf6-b73f-4665-9b80-a34d942d495c` once the app is deployed and a site admin enables external MCP access. That deploy is still pending Forge login.

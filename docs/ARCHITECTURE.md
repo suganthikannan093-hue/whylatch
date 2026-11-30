@@ -15,7 +15,7 @@ WhyLatch makes team decisions first-class objects in Atlassian Cloud. A decision
 | `jira:projectPage` + `confluence:globalPage` (Custom UI) | `decisiontrail-graph` | M4 | Traceability graph: decision → issues → pages → superseding decisions |
 | `jira:dashboardGadget` | `decisiontrail-health` | M5 | Decision health: no owner, stale proposals, reversal counts, ADR markdown export |
 | `jira:issueContext` / `confluence:contentBylineItem` | | M5 | Badge with the decision count |
-| `rovo:mcp` (stretch) | | M6 | Expose find/explain to IDE agents |
+| `rovo:mcp` | Best app with Atlassian MCP | done | Exposes extract, save, find and explain-why as tools |
 
 ## 2. Data model (Forge custom entities, `@forge/kvs`)
 
@@ -133,7 +133,7 @@ flowchart LR
 
 - **Best Rovo agent:** `rovo:agent` plus reusable `action`s (save, find, extract, explain) that other agents can call
 - **Teamwork Graph:** write decision ↔ issue/page/goal relations to the graph and read them to suggest links (API surface to confirm in M5)
-- **MCP (stretch):** `rovo:mcp` exposing find and explain to IDE agents
+- **MCP:** `rovo:mcp` module `decisiontrail-mcp` (name WhyLatch) exposes `extract-decisions`, `save-decision`, `find-decisions` and `explain-why`. `app.rovo` metadata uses `tag: whylatch`.
 - **Marketplace:** Runs on Atlassian with no egress is a trust signal. Submit the listing by 13 Dec for the review-ticket link
 
 ## 8. Testing and quality

@@ -26,3 +26,26 @@ describe('manifest entity schema', () => {
     expect(attrs('decisionlink').sort()).toEqual(['decisionId', 'target']);
   });
 });
+
+describe('rovo:mcp and app.rovo metadata', () => {
+  it('exposes the existing actions as MCP tools', () => {
+    const mcp = manifest.modules['rovo:mcp'];
+    expect(mcp).toHaveLength(1);
+    expect(mcp[0].key).toBe('decisiontrail-mcp');
+    expect(mcp[0].name).toBe('WhyLatch');
+    expect(mcp[0].name.length).toBeLessThanOrEqual(30);
+    const actionKeys = new Set(manifest.modules.action.map((a: { key: string }) => a.key));
+    expect(mcp[0].tools).toEqual(['extract-decisions', 'save-decision', 'find-decisions', 'explain-why']);
+    for (const tool of mcp[0].tools) expect(actionKeys.has(tool)).toBe(true);
+  });
+
+  it('declares app.rovo metadata within Atlassian limits', () => {
+    const rovo = manifest.app.rovo;
+    expect(rovo.tag).toBe('whylatch');
+    expect(rovo.tag.length).toBeLessThanOrEqual(8);
+    expect(rovo.description.length).toBeGreaterThan(0);
+    expect(rovo.description.length).toBeLessThanOrEqual(100);
+    expect(Array.isArray(rovo.keywords)).toBe(true);
+    expect(rovo.keywords.join('').length).toBeLessThanOrEqual(50);
+  });
+});

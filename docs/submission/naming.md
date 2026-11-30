@@ -1,6 +1,6 @@
-# WhyLatch naming (pending Suganthi's confirmation)
+# WhyLatch naming
 
-The public GitHub repo is still `decisiontrail`. Module keys, the `decisiontrail` issue property, `LINK_PREFIX`, and the npm package name were left unchanged so a later repo rename is optional and a Forge re-register is not required.
+Suganthi confirmed WhyLatch on 30 Nov 2026. The public GitHub repo is https://github.com/suganthikannan093-hue/whylatch (the previous `decisiontrail` URL redirects there). Module keys, the `decisiontrail` issue property, `LINK_PREFIX`, and the npm package name were left unchanged so a Forge re-register was not required.
 
 ## Top choice: WhyLatch
 

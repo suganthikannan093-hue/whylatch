@@ -16,6 +16,7 @@ Entry for **Atlassian Codegeist 2026** (Apps for Software Teams). Runs on Atlass
 | Decision trace (F5) | Jira project page and Confluence app page | Shows each decision with its issues, pages and the decisions it replaced. |
 | Work links (F7) | Jira issue Links section | Each Confluence page that documents a decision becomes a "Decision record" remote link on its issues. Jira surfaces these through Teamwork Graph and search. |
 | Decision health (F8) | Jira dashboard gadget | Flags decisions with no owner, stale proposals, unlinked decisions and reversals. **Export as ADR markdown** (Nygard format). |
+| MCP tools | `rovo:mcp` module "WhyLatch" | The same four actions (extract, save, find, explain-why) are exposed as tools for Rovo Studio custom agents and, if a site admin enables it, third-party MCP clients at `https://mcp.atlassian.com/forge/c586bdf6-b73f-4665-9b80-a34d942d495c`. |
 
 ## Judge setup (about 10 minutes)
 
@@ -24,7 +25,7 @@ You need an Atlassian Cloud site with Jira and Confluence where you're an admin.
 1. **Install.** Open the installation link from the submission ("Start sharing your app"). Install it on **Jira**, then open the same link again and install it on **Confluence**. Both are needed, because decisions recorded in Jira also appear in Confluence.
 2. **Seed the Acme demo (optional but recommended):**
    ```bash
-   git clone <this repo> && cd decisiontrail
+   git clone https://github.com/suganthikannan093-hue/whylatch && cd whylatch
    SITE=https://<your-site>.atlassian.net ATL_EMAIL=<you> ATL_TOKEN=<api token> \
      node --experimental-strip-types scripts/seed-judge.ts      # add --dry-run to preview
    ```
@@ -53,7 +54,7 @@ forge deploy -e development
 forge install -e development -s <site> -p Jira && forge install -e development -s <site> -p Confluence
 ```
 
-Architecture, storage and the cross-product flow are covered in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The build plan is in [PLAN.md](PLAN.md).
+Architecture, storage and the cross-product flow are covered in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The build plan is in [PLAN.md](PLAN.md). A [SKILL.md](SKILL.md) tells coding agents when to call the WhyLatch MCP tools.
 
 **Permissions:** `storage:app`, `read:jira-work`, `write:jira-work` (issue properties, app comments, remote links), and read-only Confluence page, comment and summary scopes. No external fetch.
 
