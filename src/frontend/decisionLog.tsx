@@ -9,10 +9,10 @@ const App = () => {
   );
 };
 
-/** Classic sidebar config. Allowed components only; Label must not use labelFor here. */
+/** Classic sidebar config. typings require labelFor; classic macro config ignores it for layout. */
 const Config = () => (
   <>
-    <Label>Show</Label>
+    <Label labelFor="scope">Show</Label>
     <Select
       name="scope"
       options={[
@@ -20,7 +20,7 @@ const Config = () => (
         { label: 'Decisions linked to this page', value: 'page' },
       ]}
     />
-    <Label>Status filter</Label>
+    <Label labelFor="status">Status filter</Label>
     <Select
       name="status"
       options={[
