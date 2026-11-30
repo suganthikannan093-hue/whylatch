@@ -1,7 +1,7 @@
 # WhyLatch demo video — script and shot list
 
 **Target length:** 3:20 (hard cap 3:30; Devpost allows up to 5:00 but judges need the whole story early).  
-**Status:** script only. Do not generate ElevenLabs narration or publish to YouTube until the judge install works and the footage can be captured on a live site. Suganthi has not approved publishing the video.
+**Status:** a 3:06 local review cut exists (see `video-edit.md`). Narration is the ElevenLabs Katie voice, already cut to picture. Do not publish to YouTube or submit on Devpost until Suganthi explicitly approves that action.
 
 ## Voice plan (ElevenLabs, later)
 
