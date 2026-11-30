@@ -54,8 +54,7 @@ modules:
       title: Decision log
       description: Live, filterable table of team decisions captured with WhyLatch
       config:
-        resource: decision-log-config
-        render: native
+        openOnInsert: true
   rovo:agent:
     - key: decisiontrail-agent
       name: WhyLatch Capture
@@ -239,8 +238,6 @@ resources:
     path: src/frontend/healthGadget.tsx
   - key: trace-page
     path: src/frontend/tracePage.tsx
-  - key: decision-log-config
-    path: src/frontend/decisionLogConfig.tsx
 app:
   runtime:
     name: nodejs22.x

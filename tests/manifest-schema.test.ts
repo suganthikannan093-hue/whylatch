@@ -49,3 +49,19 @@ describe('rovo:mcp and app.rovo metadata', () => {
     expect(rovo.keywords.join('').length).toBeLessThanOrEqual(50);
   });
 });
+
+describe('Confluence Decision log macro config', () => {
+  it('uses classic sidebar config, not a custom config resource', () => {
+    const macros = manifest.modules.macro;
+    expect(macros).toHaveLength(1);
+    expect(macros[0].key).toBe('decisiontrail-decision-log');
+    expect(macros[0].render).toBe('native');
+    expect(macros[0].resource).toBe('decision-log');
+    // Custom config.resource + ForgeReconciler.addConfig() is invalid and
+    // surfaces in Confluence as "Error loading the extension!".
+    expect(macros[0].config).toEqual({ openOnInsert: true });
+    const resourceKeys = (manifest.resources as { key: string }[]).map((r) => r.key);
+    expect(resourceKeys).toContain('decision-log');
+    expect(resourceKeys).not.toContain('decision-log-config');
+  });
+});
