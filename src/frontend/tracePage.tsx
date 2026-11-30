@@ -44,7 +44,7 @@ const App = () => {
       </Inline>
       {g.stats.decisions === 0 && (
         <SectionMessage appearance="information" title="No decisions yet">
-          <Text>Add one from a Jira issue's Decisions panel, or ask the DecisionTrail Capture agent to extract them from a comment thread. They will appear here linked to their issues, pages and the decisions they replace.</Text>
+          <Text>Add one from a Jira issue's Decisions panel, or ask the WhyLatch Capture agent to extract them from a comment thread. They will appear here linked to their issues, pages and the decisions they replace.</Text>
         </SectionMessage>
       )}
       {g.lineages.length > 0 && (

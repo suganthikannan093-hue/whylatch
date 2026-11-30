@@ -49,7 +49,7 @@ export class MirroringRepo implements DecisionRepo {
       if (ds.length) await this.http.setIssueProperty(key, buildIssueProperty(ds));
       else await this.http.deleteIssueProperty(key);
       // F7 links are best-effort: a failure must never block saving a decision
-      if (this.http.syncRemoteLinks) await this.http.syncRemoteLinks(key, ds).catch((e) => console.warn('DecisionTrail remote link sync failed', key, String(e)));
+      if (this.http.syncRemoteLinks) await this.http.syncRemoteLinks(key, ds).catch((e) => console.warn('WhyLatch remote link sync failed', key, String(e)));
     }
   }
 }
@@ -62,7 +62,7 @@ export class FederatedRepo implements DecisionRepo {
       const props = await this.http.searchIssueProperties(SEARCH_JQL);
       return props.flatMap((p) => p?.decisions ?? []);
     } catch (e) {
-      console.warn('DecisionTrail: Jira decisions unavailable', e);
+      console.warn('WhyLatch: Jira decisions unavailable', e);
       return [];
     }
   }

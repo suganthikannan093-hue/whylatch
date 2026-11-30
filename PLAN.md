@@ -1,4 +1,4 @@
-# DecisionTrail: Codegeist 2026 build plan
+# WhyLatch: Codegeist 2026 build plan
 
 > A Forge app for Jira and Confluence that captures every team decision (what was decided, why, by whom, and what options were rejected) and traces it to the issues, pages and goals it affects.
 
@@ -32,7 +32,7 @@
   - Rules mention that a Free Atlassian Cloud Developer licence is needed.
 
 ## 2. Why this idea can win
-The challenge text names "what's already been decided" and "turning organizational data into a decision" outright, so DecisionTrail fits the theme exactly. Teams lose decisions in comment threads, then argue them again or reverse them without realising. DecisionTrail makes decisions first-class, linked and queryable objects, and it lets Rovo answer "why is it like this?"
+The challenge text names "what's already been decided" and "turning organizational data into a decision" outright, so WhyLatch fits the theme exactly. Teams lose decisions in comment threads, then argue them again or reverse them without realising. WhyLatch makes decisions first-class, linked and queryable objects, and it lets Rovo answer "why is it like this?"
 
 **Category:** Apps for Software Teams. Architecture decision records (ADRs) are a well-known pain, and it fits the judges' "context to ship with confidence" wording. The Business Teams angle can be mentioned in the pitch.
 
@@ -70,9 +70,9 @@ The challenge text names "what's already been decided" and "turning organization
 
 ## 5. Demo storyline (main content in the first 3 minutes)
 1. **0:00–0:20 Problem:** "Six weeks later, nobody remembers why we picked Kafka, and the team reverses it." Show a messy comment thread.
-2. **0:20–1:00 Capture:** run the Rovo Decision Capture agent on the thread. It produces 2 structured decisions, and the user accepts them with one click. They appear in the Jira issue panel.
+2. **0:20–1:00 Capture:** run the Rovo WhyLatch Capture agent on the thread. It produces 2 structured decisions, and the user accepts them with one click. They appear in the Jira issue panel.
 3. **1:00–1:40 Trace:** the Confluence decision log macro, then the traceability graph across issues, pages and the superseded decision.
-4. **1:40–2:20 Ask why:** in Rovo chat, "Why are we on Postgres?" gets a cited answer. Another agent calls the DecisionTrail skill.
+4. **1:40–2:20 Ask why:** in Rovo chat, "Why are we on Postgres?" gets a cited answer. Another Rovo agent can reuse the WhyLatch actions.
 5. **2:20–2:50 Guard:** a new comment contradicts an accepted decision, so the conflict flag fires and the owner is notified. Then the dashboard.
 6. **2:50–3:15 Impact and business:** who it's for, Runs on Atlassian, installation readiness, and the bonus modules used.
 

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "DecisionTrail: capture and trace team decisions across Jira and Confluence (Atlassian Forge app)",
+  "description": "WhyLatch: latch the why behind team decisions across Jira and Confluence (Atlassian Forge app)",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

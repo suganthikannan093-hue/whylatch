@@ -9,7 +9,7 @@ import { Decision } from './types';
 export const LINK_PREFIX = 'decisiontrail:';
 export interface RemoteLink { globalId: string; relationship: string; object: { url: string; title: string; summary?: string; icon?: { url16x16: string; title: string } } }
 
-const ICON = { url16x16: 'https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg', title: 'DecisionTrail' };
+const ICON = { url16x16: 'https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg', title: 'WhyLatch' };
 
 export function buildRemoteLinks(ds: Decision[], base: string): RemoteLink[] {
   const byPage = new Map<string, Decision[]>();

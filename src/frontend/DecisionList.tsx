@@ -75,8 +75,8 @@ export function ContextDecisions({ allowAdd = true }: { allowAdd?: boolean }) {
         <SectionMessage appearance="discovery" title="Capture why, not just what">
           <Stack space="space.100">
             <Text>No decisions recorded here yet. A decision records what was chosen, the options considered and why, linked to the issues and pages it affects.</Text>
-            <Text>1. Use "Add decision" below, or ask the DecisionTrail Capture agent in Rovo Chat to extract decisions from this thread.</Text>
-            <Text>2. Ask the DecisionTrail Why agent "why did we choose ...?" for a cited answer.</Text>
+            <Text>1. Use "Add decision" below, or ask the WhyLatch Capture agent in Rovo Chat to extract decisions from this thread.</Text>
+            <Text>2. Ask the WhyLatch Cite agent "why did we choose ...?" for a cited answer.</Text>
             <Text>3. If a later comment contradicts an accepted decision, the conflict guard flags it here.</Text>
             {target?.type === 'jira-issue' && <Button appearance="primary" onClick={seed}>Load Acme demo decisions</Button>}
           </Stack>

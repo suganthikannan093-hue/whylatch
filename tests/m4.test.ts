@@ -59,7 +59,7 @@ describe('F6 trigger + panel flow', () => {
     const store = new MemoryConflictStore();
     const notified: string[] = [];
     const deps = {
-      readComment: async (_: string, id: string) => (id === '99' ? { author: 'DecisionTrail', accountType: 'app', text: "let's switch to RabbitMQ" } : { author: 'Marco', text: "let's switch to RabbitMQ" }),
+      readComment: async (_: string, id: string) => (id === '99' ? { author: 'WhyLatch', accountType: 'app', text: "let's switch to RabbitMQ" } : { author: 'Marco', text: "let's switch to RabbitMQ" }),
       acceptedDecisions: async () => [k],
       store,
       notify: async (_: string, c: any) => { notified.push(c.decisionId); },

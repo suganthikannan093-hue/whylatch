@@ -19,7 +19,7 @@ export interface Conflict {
   detectedAt: string;
 }
 
-export const GUARD_MARKER = 'DecisionTrail conflict guard';
+export const GUARD_MARKER = 'WhyLatch conflict guard';
 
 /** The chosen option: from "Use X for Y" titles, else the first option. */
 export function chosenOf(d: Decision): string {

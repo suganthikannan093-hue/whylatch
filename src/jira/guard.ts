@@ -43,7 +43,7 @@ export const liveGuardDeps = (decisions: (issueKey: string) => Promise<Decision[
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ body: notificationAdf(c) }),
     });
-    if (!r.ok) console.warn('DecisionTrail: notify failed', r.status);
+    if (!r.ok) console.warn('WhyLatch: notify failed', r.status);
   },
 });
 
@@ -58,12 +58,12 @@ export async function fetchLabels(issueKeys: string[], pageIds: string[]): Promi
       });
       if (r.ok) for (const i of ((await r.json()) as any).issues ?? []) out[`issue:${i.key}`] = i.fields?.summary ?? '';
     }
-  } catch (e) { console.warn('DecisionTrail: issue labels', e); }
+  } catch (e) { console.warn('WhyLatch: issue labels', e); }
   try {
     if (pageIds.length) {
       const r = await api.asUser().requestConfluence(route`/wiki/api/v2/pages?id=${pageIds.slice(0, 50).join(',')}`, { headers: { Accept: 'application/json' } });
       if (r.ok) for (const p of ((await r.json()) as any).results ?? []) out[`page:${p.id}`] = p.title ?? '';
     }
-  } catch (e) { console.warn('DecisionTrail: page labels', e); }
+  } catch (e) { console.warn('WhyLatch: page labels', e); }
   return out;
 }

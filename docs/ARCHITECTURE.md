@@ -1,6 +1,6 @@
-# DecisionTrail architecture
+# WhyLatch architecture
 
-DecisionTrail makes team decisions first-class objects in Atlassian Cloud. A decision records what was chosen, why, which options were rejected, who decided and when, and which Jira issues and Confluence pages it affects. Rovo can capture decisions and answer "why is it like this?". Everything runs on Forge (Runs on Atlassian): there is no egress, no external service and no third-party API key.
+WhyLatch makes team decisions first-class objects in Atlassian Cloud. A decision records what was chosen, why, which options were rejected, who decided and when, and which Jira issues and Confluence pages it affects. Rovo can capture decisions and answer "why is it like this?". Everything runs on Forge (Runs on Atlassian): there is no egress, no external service and no third-party API key.
 
 ## 1. Forge modules
 
@@ -88,7 +88,7 @@ flowchart LR
     GP[Global page graph - M4]
   end
   subgraph Rovo
-    A[DecisionTrail agent]
+    A[WhyLatch Capture and Cite]
     SA[save-decision action]
     FA[find-decisions action]
     OA[Other agents reuse actions]
@@ -121,7 +121,7 @@ flowchart LR
 
 ## 6. How it maps to the judging criteria (20% each)
 
-| Criterion | How DecisionTrail scores |
+| Criterion | How WhyLatch scores |
 |---|---|
 | **Technological implementation** | Several Forge modules across two products and Rovo share one domain layer. Custom entities with secondary indexes, triggers, Custom UI graph. Unit-tested, typed, linted |
 | **Design** | Native UI Kit (Atlassian design tokens, lozenges, DynamicTable), helpful empty states, one-click accept, macro config. A complete product, not a proof of concept |
@@ -146,7 +146,7 @@ flowchart LR
 
 Forge hosted storage (KVS and custom entities) is **scoped per installation**. The Jira and Confluence installs are separate installations, even on the same site and with the same app id, so each has its own empty store. A decision saved from the Jira issue panel is therefore invisible to the Confluence macro's own store.
 
-DecisionTrail uses **Jira as the shared system of record**. It uses only Atlassian APIs, so there is no external egress and it stays eligible for Runs on Atlassian:
+WhyLatch uses **Jira as the shared system of record**. It uses only Atlassian APIs, so there is no external egress and it stays eligible for Runs on Atlassian:
 
 - **Jira install (`MirroringRepo`, `src/jira/bridge.ts`):** every write still goes to the local custom-entity store. After the write, the app rewrites the `decisiontrail` issue entity property (`{count, decisions[]}`) on each affected issue via `api.asApp().requestJira` (scope `write:jira-work`). When the last decision is unlinked from an issue, the property is deleted. Opening an issue panel also refreshes that issue's property, which backfills decisions saved before the mirror existed.
 - **Index:** the `jira:entityProperty` module `decisiontrail-issue-index` indexes `count` (`decisionCount` alias), so the property can be queried with JQL.
@@ -156,7 +156,7 @@ DecisionTrail uses **Jira as the shared system of record**. It uses only Atlassi
 
 ## M3: Rovo capture (F1) and "Why?" (F2)
 
-- **Agents:** `DecisionTrail Capture` (`decisiontrail-agent`) and `DecisionTrail Why` (`decisiontrail-why-agent`).
+- **Agents:** `WhyLatch Capture` (`decisiontrail-agent`) and `WhyLatch Cite` (`decisiontrail-why-agent`).
 - **`extract-decisions`** (`src/rovo/actions.ts` → `src/jira/comments.ts` → `src/domain/capture.ts`):
   - Reads the issue's summary, description and comments as the user (`requestJira`), or a page's footer comments (`requestConfluence` v2, scopes `read:page:confluence` and `read:comment:confluence`).
   - Flattens ADF and storage format to text.

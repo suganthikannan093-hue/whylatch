@@ -41,7 +41,7 @@ export const ensureRestored = () => (restoring ??= (async () => {
   await kvs.set(RESTORED_FLAG, { at: new Date().toISOString(), restored: n });
   const keys = new Set((await local.listAll(500)).flatMap((d) => d.links.filter((l) => l.type === 'jira-issue').map((l) => l.id)));
   await mirror.syncIssues([...keys]);
-})().catch((e) => { restoring = undefined; console.warn('DecisionTrail restore failed', String(e)); }));
+})().catch((e) => { restoring = undefined; console.warn('WhyLatch restore failed', String(e)); }));
 
 const resolver = new Resolver();
 for (const name of Object.keys(jiraHandlers) as (keyof typeof jiraHandlers)[]) {
@@ -60,4 +60,4 @@ export const conflictGuard = (event: unknown) =>
     const all = await local.listAll(200);
     const seen = new Set(onIssue.map((d) => d.id));
     return [...onIssue, ...all.filter((d) => !seen.has(d.id))].filter((d) => d.status === 'accepted');
-  }), event).catch((e) => { console.error('DecisionTrail conflict guard failed', e); return []; });
+  }), event).catch((e) => { console.error('WhyLatch conflict guard failed', e); return []; });

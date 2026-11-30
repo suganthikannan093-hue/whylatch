@@ -1,6 +1,6 @@
-# DecisionTrail
+# WhyLatch
 
-**Capture why, not just what.** DecisionTrail is a Forge app for Jira and Confluence. It records decisions: what was chosen, the options considered, the rationale and who owns it. Each decision is linked to the issues and pages it affects, and the app warns you when a later comment quietly reverses one.
+**Capture why, not just what.** WhyLatch is a Forge app for Jira and Confluence. It records decisions: what was chosen, the options considered, the rationale and who owns it. Each decision is linked to the issues and pages it affects, and the app warns you when a later comment quietly reverses one.
 
 Entry for **Atlassian Codegeist 2026** (Apps for Software Teams). Runs on Atlassian: no external egress, and all data is held in Forge storage and Jira issue properties.
 
@@ -10,8 +10,8 @@ Entry for **Atlassian Codegeist 2026** (Apps for Software Teams). Runs on Atlass
 |---|---|---|
 | Decisions panel | Jira issue panel | Add or link decisions, change status and supersede. Onboarding includes a one-click Acme demo. |
 | Decision log | Confluence macro "Decision log" | Site-wide table filtered by status, or the decisions linked to this page. |
-| Capture agent (F1) | Rovo agent "DecisionTrail Capture" | Extracts candidate decisions, options and owners from an issue or page comment thread, with citations. |
-| Why agent (F2) | Rovo agent "DecisionTrail Why" | Answers "why did we choose X?" from recorded decisions, citing the source comments. |
+| Capture agent (F1) | Rovo agent "WhyLatch Capture" | Extracts candidate decisions, options and owners from an issue or page comment thread, with citations. |
+| Why agent (F2) | Rovo agent "WhyLatch Cite" | Answers "why did we choose X?" from recorded decisions, citing the source comments. |
 | Conflict guard (F6) | Jira comment trigger | When a comment contradicts an accepted decision, the app posts a warning that @mentions the owner and flags it in the panel. From the flag you can record a superseding decision or dismiss it. |
 | Decision trace (F5) | Jira project page and Confluence app page | Shows each decision with its issues, pages and the decisions it replaced. |
 | Work links (F7) | Jira issue Links section | Each Confluence page that documents a decision becomes a "Decision record" remote link on its issues. Jira surfaces these through Teamwork Graph and search. |
@@ -33,7 +33,7 @@ You need an Atlassian Cloud site with Jira and Confluence where you're an admin.
 
 ### What to try
 
-1. **Conflict guard.** Comment on the issue: *"Ops is stretched thin, let's switch to RabbitMQ for order events."* Within about 30 seconds DecisionTrail replies with a warning that @mentions the owner, and the Decisions panel shows the flag. Click **Record "RabbitMQ" as superseding decision**, or **Dismiss**.
+1. **Conflict guard.** Comment on the issue: *"Ops is stretched thin, let's switch to RabbitMQ for order events."* Within about 30 seconds WhyLatch replies with a warning that @mentions the owner, and the Decisions panel shows the flag. Click **Record "RabbitMQ" as superseding decision**, or **Dismiss**.
 2. **Trace.** Go to the ACME project sidebar → **Decision trace**, or Confluence → Apps → **Decision trace**, to see the supersession chain and links.
 3. **Confluence.** On "Order events architecture", insert the **Decision log** macro. Choose "All decisions" for the log, or "This page" to link decisions to the page.
 4. **Work links.** Link a decision to the Confluence page from the page's Decision log ("This page" scope), then reopen the Jira issue. A **Decision record** link appears under the issue's Links.
@@ -41,7 +41,7 @@ You need an Atlassian Cloud site with Jira and Confluence where you're an admin.
 
 ### Testing the Rovo agents
 
-Rovo needs a site with Rovo Chat. The free option Atlassian supports is a Forge demo development site: `forge site provision`, then `forge install --demo-site`. In Rovo Chat → Browse agents, enable **DecisionTrail Capture** or **DecisionTrail Why**. Then ask Capture to *"extract decisions from ACME-1"*, and ask Why *"why did we choose Kafka for order events?"*
+Rovo needs a site with Rovo Chat. The free option Atlassian supports is a Forge demo development site: `forge site provision`, then `forge install --demo-site`. In Rovo Chat → Browse agents, enable **WhyLatch Capture** or **WhyLatch Cite**. Then ask Capture to *"extract decisions from ACME-1"*, and ask Why *"why did we choose Kafka for order events?"*
 
 ## Develop
 
@@ -67,4 +67,4 @@ The manifest declares `app.compatibility` with Jira required and Confluence opti
 forge install -e development -s <site> -p Jira --non-interactive --confirm-scopes
 forge install -e development -s <site> -p Confluence --non-interactive --confirm-scopes
 ```
-Both products share one installation ID and one store, so Rovo registers DecisionTrail Capture and DecisionTrail Why once, and the Confluence macro reads the same decisions directly. Jira decisions are still mirrored to the `decisiontrail` issue property, so JQL `issue.property[decisiontrail].count > 0` keeps working. Uninstalling from Jira also removes Confluence.
+Both products share one installation ID and one store, so Rovo registers WhyLatch Capture and WhyLatch Cite once, and the Confluence macro reads the same decisions directly. Jira decisions are still mirrored to the `decisiontrail` issue property, so JQL `issue.property[decisiontrail].count > 0` keeps working. Uninstalling from Jira also removes Confluence.

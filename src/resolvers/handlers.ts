@@ -13,7 +13,7 @@ async function wrap<T>(fn: () => Promise<T>): Promise<Result<T>> {
     return { ok: true, data: await fn() };
   } catch (e) {
     if (e instanceof ValidationError) return { ok: false, error: e.message };
-    console.error('DecisionTrail resolver error', e);
+    console.error('WhyLatch resolver error', e);
     return { ok: false, error: 'Unexpected error' };
   }
 }
@@ -40,7 +40,7 @@ export function buildHandlers(svc: DecisionService, hooks: HandlerHooks = {}) {
     listForContext: (_p: unknown, ctx: Ctx) =>
       wrap(async () => {
         const t = contextTarget(ctx);
-        if (t && hooks.onContextView) await hooks.onContextView(t).catch((e) => console.warn('DecisionTrail: sync failed', e));
+        if (t && hooks.onContextView) await hooks.onContextView(t).catch((e) => console.warn('WhyLatch: sync failed', e));
         return t ? { target: t, decisions: await svc.forTarget(t) } : { target: null, decisions: [] };
       }),
     listDecisions: (p: { status?: string; query?: string }) => wrap(() => svc.list(p ?? {})),

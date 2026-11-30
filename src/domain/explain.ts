@@ -24,7 +24,7 @@ export function citeLink(l: { type: string; id: string }, base?: string) {
 }
 
 export function formatExplanation(question: string, hits: Decision[], all: Decision[], base?: string): string {
-  if (!hits.length) return `No recorded decision answers "${question}". Say so plainly; do not guess. Suggest capturing it with the DecisionTrail capture agent.`;
+  if (!hits.length) return `No recorded decision answers "${question}". Say so plainly; do not guess. Suggest capturing it with the WhyLatch Capture agent.`;
   const byId = new Map(all.map((d) => [d.id, d]));
   const parts = hits.map((d, i) => {
     const lines = [

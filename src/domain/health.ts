@@ -42,7 +42,7 @@ export function toAdrMarkdown(ds: Decision[], opts: { owners?: Record<string, st
   const ref = (id?: string) => (id && num.has(id) ? `ADR-${num.get(id)}` : id ?? '');
   const base = (opts.base ?? '').replace(/\/$/, '');
   const link = (l: Decision['links'][number]) => l.type === 'jira-issue' ? `[${l.id}](${base}/browse/${l.id})` : `[Confluence page ${l.id}](${base}/wiki/pages/viewpage.action?pageId=${l.id})`;
-  const out = ['# Architecture Decision Records', '', `_Exported by DecisionTrail: ${sorted.length} decision(s)._`, ''];
+  const out = ['# Architecture Decision Records', '', `_Exported by WhyLatch: ${sorted.length} decision(s)._`, ''];
   for (const d of sorted) {
     const status = d.status[0].toUpperCase() + d.status.slice(1);
     out.push(`## ADR-${num.get(d.id)}: ${esc(d.title)}`, '',

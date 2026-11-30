@@ -1,4 +1,4 @@
-# DecisionTrail - Forge manifest (app.id is filled in by `forge register`)
+# WhyLatch - Forge manifest (app.id is filled in by `forge register`)
 modules:
   jira:issuePanel:
     - key: decisiontrail-issue-panel
@@ -52,17 +52,17 @@ modules:
         function: resolver
       render: native
       title: Decision log
-      description: Live, filterable table of team decisions captured with DecisionTrail
+      description: Live, filterable table of team decisions captured with WhyLatch
       config:
         resource: decision-log-config
         render: native
   rovo:agent:
     - key: decisiontrail-agent
-      name: DecisionTrail Capture
+      name: WhyLatch Capture
       description: Reads an issue's or page's comment thread, proposes structured
         decisions and saves the ones you confirm.
       prompt: >
-        You are DecisionTrail Capture. You turn discussion threads into recorded
+        You are WhyLatch Capture. You turn discussion threads into recorded
         team decisions.
 
         1. When asked to capture or record decisions, call extract-decisions for
@@ -94,11 +94,11 @@ modules:
         - find-decisions
         - explain-why
     - key: decisiontrail-why-agent
-      name: DecisionTrail Why
+      name: WhyLatch Cite
       description: Answers "why did we choose X?" from recorded decisions, with
         citations to the decision, its source comments and linked work.
       prompt: >
-        You are DecisionTrail Why. For any question about why something was
+        You are WhyLatch Cite. For any question about why something was
         chosen, built or rejected, call explain-why with the question (and the
         issue key if one is in context). Answer in 2-4 sentences using only
         the returned facts. Cite each decision as [D1] with its id and date,
